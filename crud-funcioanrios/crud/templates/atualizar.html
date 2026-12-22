@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+{% include 'include/navbar.html' %}
+
+
+<form action="" method="post" class="bg-light p-4 rounded-3">
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="cpf" class="form-label fw-semibold">CPF</label>
+      <input type="text" class="form-control" id="cpf" name="cpf" required 
+             placeholder="123.456.789-00" value="{{ funcionario.cpf }}">
+    </div>
+
+    <div class="col-md-6">
+      <label for="nome_completo" class="form-label fw-semibold">Nome Completo</label>
+      <input type="text" class="form-control" id="nome_completo" name="nome_completo" 
+             value="{{ funcionario.nome_completo }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="data_nascimento" class="form-label fw-semibold">Data de Nascimento</label>
+      <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" 
+             value="{{ funcionario.data_nascimento }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="sexo" class="form-label fw-semibold">Sexo</label>
+      <select class="form-select" id="sexo" name="sexo" required>
+        <option value="" disabled selected>Selecione</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+        <option value="outro">Outro</option>
+        <option value="nao_informado">Prefiro não informar</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="telefone" class="form-label fw-semibold">Telefone</label>
+      <input type="text" class="form-control" id="telefone" name="telefone" 
+             value="{{ funcionario.telefone }}" required placeholder="(11) 91234-5678">
+    </div>
+
+    <div class="col-md-6">
+      <label for="email" class="form-label fw-semibold">Email</label>
+      <input type="email" class="form-control" id="email" name="email" 
+             value="{{ funcionario.email }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="funcao" class="form-label fw-semibold">Função</label>
+      <input type="text" class="form-control" id="funcao" name="funcao" 
+             value="{{ funcionario.funcao }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="departamento" class="form-label fw-semibold">Departamento</label>
+      <select class="form-select" id="departamento" name="departamento" required>
+        <option value="" disabled selected>Selecione o departamento</option>
+        <option value="vendas">Vendas</option>
+        <option value="marketing">Marketing</option>
+        <option value="financeiro">Financeiro</option>
+        <option value="recursos_humanos">Recursos Humanos</option>
+        <option value="logistica">Logística</option>
+        <option value="atendimento_ao_cliente">Atendimento ao Cliente</option>
+        <option value="tecnologia">Tecnologia da Informação (TI)</option>
+        <option value="compras">Compras</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="data_emissao" class="form-label fw-semibold">Data da Emissão</label>
+      <input type="date" class="form-control" id="data_emissao" name="data_emissao" 
+             value="{{ funcionario.data_emissao }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="contrato" class="form-label fw-semibold">Tipo de Contrato</label>
+      <select class="form-select" id="contrato" name="contrato" required>
+        <option value="CLT">CLT</option>
+        <option value="PJ">PJ</option>
+        <option value="TEMPORARIO">Temporário</option>
+        <option value="ESTAGIO">Estágio</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="salario" class="form-label fw-semibold">Salário (R$)</label>
+      <input type="number" class="form-control" id="salario" name="salario" 
+             value="{{ funcionario.salario }}" required step="0.01" min="0">
+    </div>
+
+    <div class="col-md-6">
+      <label for="status" class="form-label fw-semibold">Status</label>
+      <select class="form-select" id="status" name="status" required>
+        <option value="" disabled selected>Selecione o status</option>
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+        <option value="ferias">Em férias</option>
+        <option value="afastado">Afastado</option>
+        <option value="suspenso">Suspenso</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button type="submit" class="btn btn-primary btn-lg px-5">Enviar</button>
+  </div>
+</form>
+
+<script src="{{ url_for('static', filename='js/validar_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_telefone.js') }}"></script>
+
+
+
+{% endblock conteudo %}

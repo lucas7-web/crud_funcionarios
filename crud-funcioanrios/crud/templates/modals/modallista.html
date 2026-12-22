@@ -1,0 +1,53 @@
+<!-- Modal para funcionário -->
+<div class="modal fade" id="exampleModal{{ funcionario.cpf }}" tabindex="-1"
+  aria-labelledby="modalLabel{{ funcionario.cpf }}" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel{{ funcionario.cpf }}">
+          Detalhes de {{ funcionario.nome_completo }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+
+      <div class="modal-body text-center">
+
+        {% if funcionario.foto %}
+        <img src="{{ url_for('static', filename='uploads/' ~ funcionario.foto) }}"
+          alt="Foto de {{ funcionario.nome_completo }}"
+          class="img-thumbnail rounded-circle mb-3"
+          style="width: 150px; height: 150px; object-fit: cover;">
+        {% else %}
+        <img src="{{ url_for('static', filename='img/default.png') }}"
+          alt="Sem foto"
+          class="img-thumbnail rounded-circle mb-3"
+          style="width: 150px; height: 150px; object-fit: cover;">
+        {% endif %}
+
+        <p><strong>CPF:</strong> {{ funcionario.cpf }}</p>
+        <p><strong>Status:</strong> {{ funcionario.status }}</p>
+        <p><strong>Data Nascimento:</strong> {{ funcionario.data_nascimento }}</p>
+        <p><strong>Sexo:</strong> {{ funcionario.sexo }}</p>
+        <p><strong>Telefone:</strong> {{ funcionario.telefone }}</p>
+        <p><strong>E-mail:</strong> {{ funcionario.email }}</p>
+        <p><strong>Função:</strong> {{ funcionario.funcao }}</p>
+        <p><strong>Departamento:</strong> {{ funcionario.departamento }}</p>
+        <p><strong>Data de Emissão:</strong> {{ funcionario.data_emissao }}</p>
+        <p><strong>Contrato:</strong> {{ funcionario.contrato }}</p>
+        <p><strong>Salário:</strong> R$ {{ funcionario.salario }}</p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        <a href="{{ url_for('deletar', id=funcionario.id) }}"
+          onclick="return confirm('Tem certeza que deseja excluir este funcionario? Todas suas informacoes serão deletadas.')"
+          class="btn btn-danger">Deletar</a>
+        <a href="{{ url_for('atualizar', id=funcionario.id) }}" class="btn btn-primary">Atualizar</a>
+        <a href="{{ url_for('gerar_pdf_funcionario', id=funcionario.id) }}" class="btn btn-primary">Gerar PDF</a>
+      </div>
+
+    </div>
+  </div>
+</div>

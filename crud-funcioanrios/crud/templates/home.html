@@ -1,0 +1,63 @@
+    {% extends 'base.html' %}
+
+   {% block conteudo  %} 
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'include/navbar.html' %}
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h1 class="text-center mb-4">Bem-vindo ao Sistema</h1>
+        <p class="text-center text-muted mb-5">Escolha uma das opções abaixo para continuar:</p>
+        <div class="row justify-content-center">
+            <!-- Card para Visualizar Lista -->
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <i class="bi bi-list-ul display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Visualizar Lista</h5>
+                        <p class="card-text">Acesse a lista de registros disponíveis no sistema.</p>
+                        <a href="{{ url_for('lista_funcionarios') }}" class="btn btn-primary">Ir para Lista</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card para Fazer Cadastro -->
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <i class="bi bi-person-plus display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Fazer Cadastro</h5>
+                        <p class="card-text">Registre novas informações no sistema.</p>
+                        <a href="{{ url_for('cadastro') }}" class="btn btn-primary">Ir para Cadastro</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock conteudo %}

@@ -1,0 +1,1140 @@
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\include\navbar.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <i class="bi bi-person-circle me-2"></i> Bem-vindo, <strong>{{ current_user.nome_usuario }}</strong>!
+        </a>
+
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{{ url_for('home') }}">Início</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Sobre</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/logout">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\modals\modallista.html ---
+
+<!-- Modal para funcionário -->
+<div class="modal fade" id="exampleModal{{ funcionario.cpf }}" tabindex="-1"
+  aria-labelledby="modalLabel{{ funcionario.cpf }}" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel{{ funcionario.cpf }}">
+          Detalhes de {{ funcionario.nome_completo }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+
+      <div class="modal-body text-center">
+
+        {% if funcionario.foto %}
+        <img src="{{ url_for('static', filename='uploads/' ~ funcionario.foto) }}"
+          alt="Foto de {{ funcionario.nome_completo }}"
+          class="img-thumbnail rounded-circle mb-3"
+          style="width: 150px; height: 150px; object-fit: cover;">
+        {% else %}
+        <img src="{{ url_for('static', filename='img/default.png') }}"
+          alt="Sem foto"
+          class="img-thumbnail rounded-circle mb-3"
+          style="width: 150px; height: 150px; object-fit: cover;">
+        {% endif %}
+
+        <p><strong>CPF:</strong> {{ funcionario.cpf }}</p>
+        <p><strong>Status:</strong> {{ funcionario.status }}</p>
+        <p><strong>Data Nascimento:</strong> {{ funcionario.data_nascimento }}</p>
+        <p><strong>Sexo:</strong> {{ funcionario.sexo }}</p>
+        <p><strong>Telefone:</strong> {{ funcionario.telefone }}</p>
+        <p><strong>E-mail:</strong> {{ funcionario.email }}</p>
+        <p><strong>Função:</strong> {{ funcionario.funcao }}</p>
+        <p><strong>Departamento:</strong> {{ funcionario.departamento }}</p>
+        <p><strong>Data de Emissão:</strong> {{ funcionario.data_emissao }}</p>
+        <p><strong>Contrato:</strong> {{ funcionario.contrato }}</p>
+        <p><strong>Salário:</strong> R$ {{ funcionario.salario }}</p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        <a href="{{ url_for('deletar', id=funcionario.id) }}"
+          onclick="return confirm('Tem certeza que deseja excluir este funcionario? Todas suas informacoes serão deletadas.')"
+          class="btn btn-danger">Deletar</a>
+        <a href="{{ url_for('atualizar', id=funcionario.id) }}" class="btn btn-primary">Atualizar</a>
+        <a href="{{ url_for('gerar_pdf_funcionario', id=funcionario.id) }}" class="btn btn-primary">Gerar PDF</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\atualizar.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+{% include 'include/navbar.html' %}
+
+
+<form action="" method="post" class="bg-light p-4 rounded-3">
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="cpf" class="form-label fw-semibold">CPF</label>
+      <input type="text" class="form-control" id="cpf" name="cpf" required 
+             placeholder="123.456.789-00" value="{{ funcionario.cpf }}">
+    </div>
+
+    <div class="col-md-6">
+      <label for="nome_completo" class="form-label fw-semibold">Nome Completo</label>
+      <input type="text" class="form-control" id="nome_completo" name="nome_completo" 
+             value="{{ funcionario.nome_completo }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="data_nascimento" class="form-label fw-semibold">Data de Nascimento</label>
+      <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" 
+             value="{{ funcionario.data_nascimento }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="sexo" class="form-label fw-semibold">Sexo</label>
+      <select class="form-select" id="sexo" name="sexo" required>
+        <option value="" disabled selected>Selecione</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+        <option value="outro">Outro</option>
+        <option value="nao_informado">Prefiro não informar</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="telefone" class="form-label fw-semibold">Telefone</label>
+      <input type="text" class="form-control" id="telefone" name="telefone" 
+             value="{{ funcionario.telefone }}" required placeholder="(11) 91234-5678">
+    </div>
+
+    <div class="col-md-6">
+      <label for="email" class="form-label fw-semibold">Email</label>
+      <input type="email" class="form-control" id="email" name="email" 
+             value="{{ funcionario.email }}" required>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="funcao" class="form-label fw-semibold">Função</label>
+      <input type="text" class="form-control" id="funcao" name="funcao" 
+             value="{{ funcionario.funcao }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="departamento" class="form-label fw-semibold">Departamento</label>
+      <select class="form-select" id="departamento" name="departamento" required>
+        <option value="" disabled selected>Selecione o departamento</option>
+        <option value="vendas">Vendas</option>
+        <option value="marketing">Marketing</option>
+        <option value="financeiro">Financeiro</option>
+        <option value="recursos_humanos">Recursos Humanos</option>
+        <option value="logistica">Logística</option>
+        <option value="atendimento_ao_cliente">Atendimento ao Cliente</option>
+        <option value="tecnologia">Tecnologia da Informação (TI)</option>
+        <option value="compras">Compras</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="data_emissao" class="form-label fw-semibold">Data da Emissão</label>
+      <input type="date" class="form-control" id="data_emissao" name="data_emissao" 
+             value="{{ funcionario.data_emissao }}" required>
+    </div>
+
+    <div class="col-md-6">
+      <label for="contrato" class="form-label fw-semibold">Tipo de Contrato</label>
+      <select class="form-select" id="contrato" name="contrato" required>
+        <option value="CLT">CLT</option>
+        <option value="PJ">PJ</option>
+        <option value="TEMPORARIO">Temporário</option>
+        <option value="ESTAGIO">Estágio</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label for="salario" class="form-label fw-semibold">Salário (R$)</label>
+      <input type="number" class="form-control" id="salario" name="salario" 
+             value="{{ funcionario.salario }}" required step="0.01" min="0">
+    </div>
+
+    <div class="col-md-6">
+      <label for="status" class="form-label fw-semibold">Status</label>
+      <select class="form-select" id="status" name="status" required>
+        <option value="" disabled selected>Selecione o status</option>
+        <option value="ativo">Ativo</option>
+        <option value="inativo">Inativo</option>
+        <option value="ferias">Em férias</option>
+        <option value="afastado">Afastado</option>
+        <option value="suspenso">Suspenso</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="text-center mt-4">
+    <button type="submit" class="btn btn-primary btn-lg px-5">Enviar</button>
+  </div>
+</form>
+
+<script src="{{ url_for('static', filename='js/validar_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_telefone.js') }}"></script>
+
+
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\base.html ---
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- icons bootstrap-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Bootstrap JS (necessário para modal funcionar) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+  {% block conteudo %}
+  {% endblock conteudo %}
+</body>
+  
+</html>
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\cadastro.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+{% include 'include/navbar.html' %}
+
+<!-- Main Container -->
+<div class="container-fluid px-4 py-5">
+  <!-- Employee Registration Form -->
+  <section class="employee-form mb-5">
+    <h2 class="mb-4 text-center fw-bold">Cadastro de Funcionário</h2>
+
+  <form id="employeeForm" 
+      action="{{ url_for('cadastro') }}" 
+      method="post" 
+      enctype="multipart/form-data" 
+      class="bg-light p-4 rounded-3">
+
+      <!-- Personal Information -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="cpf" class="form-label fw-semibold">CPF</label>
+          <input type="text" class="form-control" id="cpf" name="cpf" required placeholder="123.456.789-00">
+        </div>
+        <div class="col-md-6">
+          <label for="nome_completo" class="form-label fw-semibold">Nome Completo</label>
+          <input type="text" class="form-control" id="nome_completo" name="nome_completo" required>
+        </div>
+      </div>
+
+      <!-- Birth and Gender -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="data_nascimento" class="form-label fw-semibold">Data de Nascimento</label>
+          <input type="date" class="form-control" id="data_nascimento" name="data_nascimento" required>
+        </div>
+        <div class="col-md-6">
+          <label for="sexo" class="form-label fw-semibold">Sexo</label>
+          <select class="form-select" id="sexo" name="sexo" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+            <option value="outro">Outro</option>
+            <option value="nao_informado">Prefiro não informar</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="telefone" class="form-label fw-semibold">Telefone</label>
+          <input type="text" class="form-control" id="telefone" name="telefone" required placeholder="(11) 91234-5678">
+        </div>
+        <div class="col-md-6">
+          <label for="email" class="form-label fw-semibold">Email</label>
+          <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+      </div>
+
+      <!-- Job Information -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="funcao" class="form-label fw-semibold">Função</label>
+          <input type="text" class="form-control" id="funcao" name="funcao" required>
+        </div>
+        <div class="col-md-6">
+          <label for="departamento" class="form-label fw-semibold">Departamento</label>
+          <select class="form-select" id="departamento" name="departamento" required>
+            <option value="" disabled selected>Selecione o departamento</option>
+            <option value="vendas">Vendas</option>
+            <option value="marketing">Marketing</option>
+            <option value="financeiro">Financeiro</option>
+            <option value="recursos_humanos">Recursos Humanos</option>
+            <option value="logistica">Logística</option>
+            <option value="atendimento_ao_cliente">Atendimento ao Cliente</option>
+            <option value="tecnologia">Tecnologia da Informação (TI)</option>
+            <option value="compras">Compras</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Contract Information -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="data_emissao" class="form-label fw-semibold">Data da Emissão</label>
+          <input type="date" class="form-control" id="data_emissao" name="data_emissao" required>
+        </div>
+        <div class="col-md-6">
+          <label for="contrato" class="form-label fw-semibold">Tipo de Contrato</label>
+          <select class="form-select" id="contrato" name="contrato" required>
+            <option value="CLT">CLT</option>
+            <option value="PJ">PJ</option>
+            <option value="TEMPORARIO">Temporário</option>
+            <option value="ESTAGIO">Estágio</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Salary and Status -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label for="salario" class="form-label fw-semibold">Salário (R$)</label>
+          <input type="number" class="form-control" id="salario" name="salario" required step="0.01" min="0">
+        </div>
+        <div class="col-md-6">
+          <label for="status" class="form-label fw-semibold">Status</label>
+          <select class="form-select" id="status" name="status" required>
+            <option value="" disabled selected>Selecione o status</option>
+            <option value="ativo">Ativo</option>
+            <option value="inativo">Inativo</option>
+            <option value="ferias">Em férias</option>
+            <option value="afastado">Afastado</option>
+            <option value="suspenso">Suspenso</option>
+          </select>
+        </div>
+        <div>
+          <input type="file" name="foto" id="foto"> foto
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg px-5">Enviar</button>
+      </div>
+    </form>
+  </section>
+
+
+<script src="{{ url_for('static', filename='js/validar_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_cpf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/mask_telefone.js') }}"></script>
+
+
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\cadastrologin.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<h1> Cadastro Login</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+
+
+<form action ='/cadastrologin' method='post'>
+    <div class="form-group">
+    <label for="exampleInputEmail1">Nome</label>
+    <input type="text" class="form-control" name="nome_usuario" aria-describedby="emailHelp" placeholder="Enter nome">
+    <small id="emailHelp" class="form-text text-muted">insira o nome do usuario.</small>
+  </div>
+  
+  <div class="form-group">
+    <label for="exampleInputEmail1">Email address</label>
+    <input type="email" class="form-control" name="email_usuario" aria-describedby="emailHelp" placeholder="Enter email">
+    <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+  </div>
+  <div class="form-group">
+    <label for="exampleInputPassword1">Password</label>
+    <input type="password" class="form-control" name="senha_usuario" placeholder="Password">
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\funcionarios_pdf.html ---
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Relatório de Funcionários</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        h1 { text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+    <h1>Relatório de Funcionários</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Cargo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in funcionario %}
+            <tr>
+                <td>{{ f.id }}</td>
+                <td>{{ f.nome }}</td>
+                <td>{{ f.cpf }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\home.html ---
+
+    {% extends 'base.html' %}
+
+   {% block conteudo  %} 
+    
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+            border-color: #0a58ca;
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'include/navbar.html' %}
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h1 class="text-center mb-4">Bem-vindo ao Sistema</h1>
+        <p class="text-center text-muted mb-5">Escolha uma das opções abaixo para continuar:</p>
+        <div class="row justify-content-center">
+            <!-- Card para Visualizar Lista -->
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <i class="bi bi-list-ul display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Visualizar Lista</h5>
+                        <p class="card-text">Acesse a lista de registros disponíveis no sistema.</p>
+                        <a href="{{ url_for('lista_funcionarios') }}" class="btn btn-primary">Ir para Lista</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card para Fazer Cadastro -->
+            <div class="col-md-4">
+                <div class="card text-center mb-4">
+                    <div class="card-body">
+                        <i class="bi bi-person-plus display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">Fazer Cadastro</h5>
+                        <p class="card-text">Registre novas informações no sistema.</p>
+                        <a href="{{ url_for('cadastro') }}" class="btn btn-primary">Ir para Cadastro</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\lista.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+{% include 'include/navbar.html' %}
+
+  <input type="text" id="pesquisa" placeholder="Digite o nome do funcionário" class="form-control mb-3">
+
+  <section class="employee-list py-5">
+    <h2 class="text-center mb-4 fw-bold">Lista de Funcionários</h2>
+
+    <div class="table-responsive rounded-3">
+      <table class="table table-bordered table-hover table-striped align-middle text-center">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col"><i class="bi bi-person-vcard"></i> CPF</th>
+            <th scope="col"><i class="bi bi-person-fill"></i> Nome</th>
+            <th scope="col"><i class="bi bi-circle-fill"></i> Status</th>
+            <th scope="col"><i class="bi bi-gear-fill"></i> Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for funcionario in funcionarios %}
+          <tr>
+            <td>{{ funcionario.cpf }}</td>
+            <td>{{ funcionario.nome_completo }}</td>
+            <td>
+              {% if funcionario.status.lower() == 'ativo' %}
+                <span class="status-ativo">Ativo</span>
+              {% elif funcionario.status.lower() == 'inativo' %}
+                <span class="status-inativo">Inativo</span>
+              {% elif funcionario.status.lower() == 'ferias' %}
+                <span class="status-ferias">Em Férias</span>
+              {% elif funcionario.status.lower() == 'afastado' %}
+                <span class="status-afastado">Afastado</span>
+              {% elif funcionario.status.lower() == 'suspenso' %}
+                <span class="status-suspenso">Suspenso</span>
+              {% endif %}
+            </td>
+            <td>
+              <!-- Botão para abrir modal -->
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ funcionario.cpf }}">
+                Ver Detalhes
+              </button>
+            </td>
+          </tr>
+
+          <!-- Inclui o modal para este funcionário -->
+          {% include 'modals/modallista.html' %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mensagem de Não Encontrado -->
+    <div id="nao-encontrado" style="display: none;" class="text-center text-danger mt-3">
+      <strong>Não encontrado!</strong>
+    </div>
+  </section>
+
+  <!-- JavaScript do Bootstrap (v5) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Filtro de pesquisa -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const input = document.getElementById("pesquisa");
+      const tabela = document.querySelector("table tbody");
+      const mensagemNaoEncontrado = document.getElementById("nao-encontrado");
+
+      input.addEventListener("input", function () {
+        const termo = input.value.trim().toLowerCase();
+        const linhas = tabela.getElementsByTagName("tr");
+        let encontrou = false;
+
+        Array.from(linhas).forEach(function (linha) {
+          const nome = linha.querySelector("td:nth-child(2)")?.textContent?.toLowerCase() || "";
+
+          if (nome.includes(termo)) {
+            linha.style.display = "";
+            encontrou = true;
+          } else {
+            linha.style.display = "none";
+          }
+        });
+
+        mensagemNaoEncontrado.style.display = encontrou ? "none" : "block";
+      });
+    });
+  </script>
+{% endblock %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\templates\login.html ---
+
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd, #7ab2ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+        }
+        .card-header {
+            background: none;
+            border-bottom: none;
+            text-align: center;
+            padding-bottom: 0;
+        }
+        .form-control, .input-group-text {
+            border-radius: 12px;
+            background: #f1f8ff;
+            border: 1px solid #0d6efd;
+            color: #000;
+        }
+        .form-control:focus {
+            background: #fff;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(77, 171, 247, 0.25);
+            color: #000;
+        }
+        .input-group-text {
+            background: #0d6efd;
+            color: #fff;
+        }
+        .btn-primary {
+            background: #0d6efd;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem;
+            transition: background 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #0d6efd;
+        }
+        .form-text {
+            color: #6c757d;
+        }
+        h3 {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow-lg p-4">
+            <div class="card-header">
+                <h3>Login</h3>
+            </div>
+            <form method="post" action="/">
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                        <input type="email" class="form-control" id="exampleInputEmail1" name="emailform" aria-describedby="emailHelp" placeholder="Enter your email">
+                    </div>
+                    <div id="emailHelp" class="form-text">We'll never share your email.</div>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="exampleInputPassword1" class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                        <input type="password" class="form-control" id="exampleInputPassword1" name="senhaform" placeholder="Enter your password">
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+{% endblock conteudo %}
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\db.py ---
+
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\models.py ---
+
+from datetime import datetime
+from crud.db import db
+from flask_login import UserMixin
+import hashlib
+
+class Funcionarios(db.Model):
+    __tablename__ = 'Funcionarios'
+    
+    id = db.Column(db.Integer, autoincrement=True, primary_key=True)
+    cpf = db.Column(db.String(), nullable=False, unique=True)
+    nome_completo = db.Column(db.String(50), nullable=False)
+    data_nascimento = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    sexo = db.Column(db.String(10), nullable=False)
+    telefone = db.Column(db.String(15), nullable=False)
+    email = db.Column(db.String(100), nullable=False)
+    funcao = db.Column(db.String(100), nullable=False)
+    departamento = db.Column(db.String(100), nullable=False)
+    data_emissao = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+    contrato = db.Column(db.String(100), nullable=False)
+    salario = db.Column(db.Integer, nullable=False)
+    status = db.Column(db.String(10), nullable=False)
+    foto = db.Column(db.String(100))
+
+    def __repr__(self):
+        return f"<funcionarios {self.nome_completo}>"
+
+class Usuario(UserMixin,db.Model):
+    __tablename__ = 'Usuario'
+
+    id = db.Column(db.Integer, autoincrement=True, primary_key=True)
+    nome_usuario = db.Column(db.String(50), nullable=False)
+    email_usuario = db.Column(db.String(100), nullable=False, unique=True)
+    senha_usuario = db.Column(db.String(100), nullable=False)
+
+
+def hash(txt):
+    hash_obj = hashlib.sha256(txt.encode('utf-8'))
+    return hash_obj.hexdigest()
+
+def __repr__(self):
+    return f"<funcionarios {self.email_usuario}>"
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\routes.py ---
+
+from flask import render_template, request, flash, redirect, url_for, make_response
+from flask_login import login_user, login_required, logout_user, current_user
+from datetime import datetime
+from crud.db import db
+from crud.models import Funcionarios, Usuario
+from crud import loginmanager
+from crud import app
+from crud.models import hash
+from validate_docbr import CPF
+from io import BytesIO
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors
+from werkzeug.utils import secure_filename
+from reportlab.lib.utils import ImageReader
+import os
+
+
+UPLOAD_FOLDER = os.path.join(app.root_path, 'static', 'uploads')
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
+
+
+cpf_validator = CPF()
+
+@loginmanager.user_loader
+def load_user(id):
+    usuario = db.session.query(Usuario).filter_by(id=id).first()
+    return usuario
+
+   
+@app.route('/home')
+@login_required
+def home():
+    return render_template ("home.html")  
+
+
+@app.route("/", methods=['GET', 'POST'])
+def login():
+    if request.method == 'GET':
+        return render_template("login.html")
+
+    elif request.method == 'POST':
+        email_usuario = request.form.get("emailform")
+        senha_usuario = request.form.get("senhaform")
+
+        usuario_login = Usuario.query.filter_by(
+            email_usuario=email_usuario,
+            senha_usuario=hash(senha_usuario)
+        ).first()
+
+        if not usuario_login:
+            flash("USUARIO OU SENHA INVALIDOS", 'danger')
+            return redirect(url_for("login"))
+        
+        login_user(usuario_login)
+        return redirect(url_for("home"))
+
+
+@app.route('/cadastro', methods=['GET', 'POST'])
+@login_required
+def cadastro():
+    if request.method == 'GET':
+        funcionario = db.session.query(Funcionarios).all()
+        return render_template("cadastro.html", funcionario=funcionario)
+
+    elif request.method == 'POST':
+
+        cpf = request.form.get("cpf")
+        
+        # VERIFICANDO SE O CPF É VALIDO
+        if not cpf_validator.validate(cpf):
+            flash("CPF INVALIDO. TENTE NOVAMENTE")
+            return redirect(url_for("cadastro"))
+
+        # VERIFICANDO SE O CPF JA EXISTE
+        cpf_existente = Funcionarios.query.filter_by(cpf=cpf).first()
+        if cpf_existente:
+            flash("JÁ EXISTE UM FUNCIONARIO COM ESSE CPF.", 'warning')
+            return redirect(url_for("cadastro"))
+
+        # Converte as datas para datetime.date
+        data_nascimento = datetime.strptime(request.form.get("data_nascimento"), "%Y-%m-%d").date()
+        data_emissao = datetime.strptime(request.form.get("data_emissao"), "%Y-%m-%d").date()
+
+        # Criando objeto do funcionário
+        novo_funcionario = Funcionarios(
+            cpf=cpf,
+            nome_completo=request.form.get("nome_completo"),
+            data_nascimento=data_nascimento,
+            sexo=request.form.get("sexo"),
+            telefone=request.form.get("telefone"),
+            email=request.form.get("email"),
+            funcao=request.form.get("funcao"),
+            departamento=request.form.get("departamento"),
+            data_emissao=data_emissao,
+            contrato=request.form.get("contrato"),
+            salario=request.form.get("salario"),
+            status=request.form.get("status")
+        )
+
+        # --- Upload de foto ---
+        file = request.files.get('foto')
+        if file and file.filename != '':
+            filename = secure_filename(file.filename)
+            caminho = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)  # cria a pasta se não existir
+            file.save(caminho)
+            novo_funcionario.foto = filename  # armazena o nome do arquivo no banco
+
+        db.session.add(novo_funcionario)
+        db.session.commit()
+
+        flash("FUNCIONARIO CADASTRADO COM SUCESSO", 'success')
+        return redirect(url_for("home"))
+
+@app.route('/lista')
+@login_required
+def lista_funcionarios():
+    funcionarios = db.session.query(Funcionarios).all()
+    return render_template('lista.html', funcionarios=funcionarios)
+
+
+@app.route('/cadastrologin', methods=['POST', 'GET'])
+def cadastrologin():
+    if request.method == 'GET':
+        return render_template("cadastrologin.html")
+
+    elif request.method == 'POST':
+
+        email_usuario = request.form.get("email_usuario")
+
+        email_existente = Usuario.query.filter_by(email_usuario=email_usuario).first()
+        if email_existente:
+            flash("EMAIL DE USUARIO JA CADASTRADO", 'warning')
+            return redirect(url_for('cadastrologin'))
+
+        senha_usuario = request.form.get("senha_usuario")
+        nome_usuario = request.form.get("nome_usuario")
+
+        novo_usuario = Usuario(
+            email_usuario=email_usuario,
+            senha_usuario=hash(senha_usuario),
+            nome_usuario=nome_usuario
+        )
+
+        flash ('Cadastro feito com sucesso', 'success')
+
+        db.session.add(novo_usuario)
+        db.session.commit()
+
+        login_user(novo_usuario)
+
+        return render_template('cadastrologin.html')
+    
+@app.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    flash ('VOCE FEZ LOGOUT', 'success')
+    return redirect(url_for('login'))
+
+@app.route('/<int:id>/atualizar', methods = ['GET','POST'])
+def atualizar(id):
+    funcionario = Funcionarios.query.filter_by(id=id).first()
+    if request.method == 'POST':
+
+        cpf = request.form.get("cpf")
+        
+        #VALIDAR CPF
+        if not cpf_validator.validate(cpf):
+            flash("CPF INVALIDO. TENTE NOVAMENTE")
+        
+        #CHECAR CPF EXISTENTE
+        cpf_existente = Funcionarios.query.filter(
+            Funcionarios.cpf == cpf,
+            Funcionarios.id != id
+        ).first()
+
+        if cpf_existente:
+            flash("Já existe um funcionário com esse CPF.", "warning")
+            return render_template("atualizar.html", funcionario=request.form)
+
+        Funcionarios.query.filter_by(id=id).update({
+            'cpf': cpf,
+            'nome_completo': request.form.get("nome_completo"),
+            'data_nascimento': datetime.strptime(request.form.get("data_nascimento"), "%Y-%m-%d").date(),
+            'sexo': request.form.get("sexo"),
+            'telefone': request.form.get("telefone"),
+            'email': request.form.get("email"),
+            'funcao': request.form.get("funcao"),
+            'departamento': request.form.get("departamento"),
+            'data_emissao': datetime.strptime(request.form.get("data_emissao"), "%Y-%m-%d").date(),
+            'contrato': request.form.get("contrato"),
+            'salario': request.form.get("salario"),
+            'status': request.form.get("status")
+        })
+
+
+        db.session.commit()
+        return redirect(url_for('lista_funcionarios'))
+
+    return render_template('atualizar.html', funcionario=funcionario)
+
+
+@app.route('/<int:id>/deletar')
+def deletar(id):
+    funcionario = Funcionarios.query.filter_by(id=id).first()
+    db.session.delete(funcionario)
+    db.session.commit()
+    flash("FUNCIONARIO DELETADO COM SUCESSO", 'success')
+    return redirect(url_for('lista_funcionarios'))
+
+
+from reportlab.lib.utils import ImageReader
+import os
+
+@app.route("/<int:id>/pdf")
+def gerar_pdf_funcionario(id):
+    funcionario = Funcionarios.query.get_or_404(id)
+
+    buffer = BytesIO()
+    pdf = canvas.Canvas(buffer, pagesize=A4)
+    width, height = A4
+    y = height - 50  # ponto inicial do topo
+
+    # --- Título ---
+    pdf.setFont("Helvetica-Bold", 20)
+    pdf.drawCentredString(width/2, y, "Ficha do Funcionário")
+    y -= 40
+
+    # --- Linha separadora ---
+    pdf.setStrokeColor(colors.darkblue)
+    pdf.setLineWidth(2)
+    pdf.line(50, y, width-50, y)
+    y -= 30
+
+    # --- Foto ---
+    if funcionario.foto:
+        caminho_foto = os.path.join(app.root_path, 'static', 'uploads', funcionario.foto)
+        try:
+            pdf.drawImage(
+                ImageReader(caminho_foto),
+                x=width-150,          # posição horizontal (direita)
+                y=height-180,         # posição vertical (topo)
+                width=100,
+                height=100,
+                preserveAspectRatio=True,
+                mask='auto'
+            )
+        except Exception as e:
+            print("Erro ao adicionar foto no PDF:", e)
+
+    # --- Dados Pessoais ---
+    pdf.setFont("Helvetica-Bold", 14)
+    pdf.drawString(50, y, "Dados Pessoais")
+    y -= 20
+
+    pdf.setFont("Helvetica", 12)
+    pdf.drawString(50, y, f"ID: {funcionario.id}")
+    y -= 18
+    pdf.drawString(50, y, f"Nome: {funcionario.nome_completo}")
+    y -= 18
+    pdf.drawString(50, y, f"CPF: {funcionario.cpf}")
+    y -= 18
+    pdf.drawString(50, y, f"Data de Nascimento: {funcionario.data_nascimento.strftime('%d/%m/%Y')}")
+    y -= 25
+
+    # --- Contato ---
+    pdf.setFont("Helvetica-Bold", 14)
+    pdf.drawString(50, y, "Contato")
+    y -= 20
+
+    pdf.setFont("Helvetica", 12)
+    pdf.drawString(50, y, f"E-mail: {funcionario.email}")
+    y -= 18
+    pdf.drawString(50, y, f"Telefone: {funcionario.telefone}")
+    y -= 25
+
+    # --- Profissional ---
+    pdf.setFont("Helvetica-Bold", 14)
+    pdf.drawString(50, y, "Profissional")
+    y -= 20
+
+    pdf.setFont("Helvetica", 12)
+    pdf.drawString(50, y, f"Função: {funcionario.funcao}")
+    y -= 18
+    pdf.drawString(50, y, f"Departamento: {funcionario.departamento}")
+    y -= 18
+    pdf.drawString(50, y, f"Data de Emissão: {funcionario.data_emissao.strftime('%d/%m/%Y')}")
+    y -= 18
+    pdf.drawString(50, y, f"Contrato: {funcionario.contrato}")
+    y -= 18
+    pdf.drawString(50, y, f"Salário: R$ {funcionario.salario}")
+    y -= 18
+    pdf.drawString(50, y, f"Status: {funcionario.status}")
+
+    # Finalizar PDF
+    pdf.showPage()
+    pdf.save()
+    buffer.seek(0)
+
+    response = make_response(buffer.getvalue())
+    response.headers["Content-Type"] = "application/pdf"
+    response.headers["Content-Disposition"] = f"inline; filename=funcionario_{id}.pdf"
+    return response
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\crud\__init__.py ---
+
+from flask import Flask
+from crud.db import db
+from flask_login import LoginManager
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = '1234'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///funcionarios.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+
+db.init_app(app)
+loginmanager = LoginManager()
+loginmanager.login_view = "login"
+loginmanager.init_app(app)
+
+with app.app_context():
+    from . import models
+    db.create_all()
+
+from . import routes  # importa as rotas depois que o app existe
+
+--- ARQUIVO: E:\projetos\crud-funcionarios\main.py ---
+
+from crud import app
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5002)
